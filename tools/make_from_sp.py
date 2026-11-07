@@ -148,6 +148,12 @@ def transform(html, phone):
     js = must(js, "function title(s){return String(s).trim().replace(/\\s+/g,' ').replace(/\\b([a-z])/g,function(m){return m.toUpperCase()})",
                   "function title(s){return String(s).trim().replace(/\\s+/g,' ').replace(/(^|[^A-Za-z'\\u2019])([a-z])/g,function(m,a,b){return a+b.toUpperCase()})")
     js = must(js, "  function fixTypos(text){\n", "  function fixTypos(text){\n    if(/(^|\\n)\\s*(?:new|add)\\s+[^,\\n]+,/i.test(String(text)))return String(text);\n")
+    # Profit from sales: a totals row at the bottom
+    js = must(js, "money(it.soldRev-it.soldCost))+'</td></tr>'}).join('')+'</table></div>'+",
+      "money(it.soldRev-it.soldCost))+'</td></tr>'}).join('')+"
+      "'<tfoot><tr style=\"font-weight:700\"><td style=\"border-top:2px solid var(--line)\">Total</td><td style=\"border-top:2px solid var(--line)\">'+q.toLocaleString()+'</td>"
+      "<td style=\"border-top:2px solid var(--line)\">'+hv('cost',money(cost))+'</td><td style=\"border-top:2px solid var(--line)\">'+hv('price',money(rev))+'</td>"
+      "<td class=\"pos\" style=\"border-top:2px solid var(--line)\">'+hv('profit',money(rev-cost))+'</td></tr></tfoot>'+'</table></div>'+")
     # ---- cheat sheet ----
     m = re.search(r"  function cheatHtml\(\)\{.*?\n  \}\n", js, re.S)
     if not m: sys.exit('make_snacks: cheat sheet not found')

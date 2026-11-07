@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z/o18c3MQHWKE/9fV59chA5+ivwJWgjEgGIGHzI9WF4=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-kBfZ97Od9xMo28Jogi+ALaePZAMwTgj5lCaonZhRJ/I=' 'sha256-IS+Nz+JZI/Hzgs+tSI3YVwMRGaXauzsRfRU6amfJLKA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z/o18c3MQHWKE/9fV59chA5+ivwJWgjEgGIGHzI9WF4=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-UgkEbfw7u0lU5oMhjk7Bv1t+xMg3/DAuPZDS3Fzs/+0=' 'sha256-IS+Nz+JZI/Hzgs+tSI3YVwMRGaXauzsRfRU6amfJLKA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#050815">
@@ -1052,7 +1052,7 @@ body.sheetview .prompts{position:static;max-height:none}
         if(ed)return '<tr><td>'+h(lineLabel(it))+'</td><td><input class="sfix" data-sf="q" data-id="'+id+'" type="number" min="0" step="1" value="'+it.soldQty+'" aria-label="How many sold"></td>'+
           '<td><input class="sfix" data-sf="c" data-id="'+id+'" type="number" min="0" step="any" value="'+r2(paid)+'" aria-label="Paid for, each"></td>'+
           '<td><input class="sfix" data-sf="p" data-id="'+id+'" type="number" min="0" step="any" value="'+r2(each)+'" aria-label="Sold at, each"></td><td class="pos">'+money(it.soldRev-it.soldCost)+'</td></tr>';
-        return '<tr><td>'+h(lineLabel(it))+'</td><td>'+it.soldQty+'</td><td>'+hv('cost',money(paid))+'</td><td>'+hv('price',money(each))+'</td><td class="pos">'+hv('profit',money(it.soldRev-it.soldCost))+'</td></tr>'}).join('')+'</table></div>'+
+        return '<tr><td>'+h(lineLabel(it))+'</td><td>'+it.soldQty+'</td><td>'+hv('cost',money(paid))+'</td><td>'+hv('price',money(each))+'</td><td class="pos">'+hv('profit',money(it.soldRev-it.soldCost))+'</td></tr>'}).join('')+'<tfoot><tr style="font-weight:700"><td style="border-top:2px solid var(--line)">Total</td><td style="border-top:2px solid var(--line)">'+q.toLocaleString()+'</td><td style="border-top:2px solid var(--line)">'+hv('cost',money(cost))+'</td><td style="border-top:2px solid var(--line)">'+hv('price',money(rev))+'</td><td class="pos" style="border-top:2px solid var(--line)">'+hv('profit',money(rev-cost))+'</td></tr></tfoot>'+'</table></div>'+
       (canWrite?'<div class="row" style="margin-top:10px"><button class="btn small" type="button" id="soldfix">'+(ed?'Done fixing':'Fix a sale')+'</button>'+(ed?'<span class="fine">Change how many were sold, or the price each was paid for or sold at. Stock is not changed. Undo works too.</span>':'')+'</div>':''));
   }
   function calc(it){var vc=it.qty*it.cost,vs=it.qty*it.price;return {vc:vc,vs:vs,pf:vs-vc}}
