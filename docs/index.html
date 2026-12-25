@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z/o18c3MQHWKE/9fV59chA5+ivwJWgjEgGIGHzI9WF4=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-qO6xSI5XQcOoVWr93R/r/T8RtgxkLrUK6PM5iv48WxU=' 'sha256-IS+Nz+JZI/Hzgs+tSI3YVwMRGaXauzsRfRU6amfJLKA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z/o18c3MQHWKE/9fV59chA5+ivwJWgjEgGIGHzI9WF4=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-7Z1OTaWuV5PMiG/5TxdyV6I7lNgOO8j/dLLX+di5hUY=' 'sha256-IS+Nz+JZI/Hzgs+tSI3YVwMRGaXauzsRfRU6amfJLKA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#050815">
@@ -2663,7 +2663,8 @@ body.sheetview .prompts{position:static;max-height:none}
   }
   async function dbxTokenCall(body){
     var r;try{r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(body).toString()})}catch(ne){var oe=new Error('No signal.');oe.code='offline';throw oe}
-    if(!r.ok)throw new Error('Dropbox sign-in did not work. Tap “Connect Dropbox” again.');
+    /* the sign-in was cancelled at Dropbox (signed out, or unlinked in the Dropbox app settings): forget it, so Connect Dropbox shows again */
+    if(!r.ok){if(body.grant_type==='refresh_token'&&(r.status===400||r.status===401)){try{localStorage.removeItem('snk-dbx-rt')}catch(e){}dbxTok=null}throw new Error('Dropbox sign-in did not work. Tap “Connect Dropbox” again.')}
     return r.json();
   }
   async function dbxFinishLogin(){
