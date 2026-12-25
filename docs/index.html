@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z/o18c3MQHWKE/9fV59chA5+ivwJWgjEgGIGHzI9WF4=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-UgkEbfw7u0lU5oMhjk7Bv1t+xMg3/DAuPZDS3Fzs/+0=' 'sha256-IS+Nz+JZI/Hzgs+tSI3YVwMRGaXauzsRfRU6amfJLKA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Z/o18c3MQHWKE/9fV59chA5+ivwJWgjEgGIGHzI9WF4=' 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-qO6xSI5XQcOoVWr93R/r/T8RtgxkLrUK6PM5iv48WxU=' 'sha256-IS+Nz+JZI/Hzgs+tSI3YVwMRGaXauzsRfRU6amfJLKA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com data:; img-src 'self' data: blob:; connect-src 'self' https://api.dropboxapi.com https://content.dropboxapi.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#050815">
@@ -2659,7 +2659,7 @@ body.sheetview .prompts{position:static;max-height:none}
   async function dbxLogin(){
     var ver=rnd(48),ch=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ver))),st=rnd(16);
     try{sessionStorage.setItem('snk-dbx-ver',ver);sessionStorage.setItem('snk-dbx-state',st)}catch(e){}
-    location.href='https://www.dropbox.com/oauth2/authorize?client_id='+encodeURIComponent(DBXC.key)+'&response_type=code&code_challenge='+ch+'&code_challenge_method=S256&token_access_type=offline&scope='+encodeURIComponent('files.metadata.read files.content.read files.content.write')+'&redirect_uri='+encodeURIComponent(DBXC.redirect)+'&state='+st;
+    location.href='https://www.dropbox.com/oauth2/authorize?client_id='+encodeURIComponent(DBXC.key)+'&response_type=code&code_challenge='+ch+'&code_challenge_method=S256&token_access_type=offline&scope='+encodeURIComponent('files.metadata.read files.content.read files.content.write')+'&redirect_uri='+encodeURIComponent(DBXC.redirect)+'&state='+st+'&force_reauthentication=true';
   }
   async function dbxTokenCall(body){
     var r;try{r=await fetch('https://api.dropboxapi.com/oauth2/token',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(body).toString()})}catch(ne){var oe=new Error('No signal.');oe.code='offline';throw oe}
